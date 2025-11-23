@@ -3,7 +3,8 @@
   craneLib,
   cargoArtifacts,
   ...
-}: let
+}:
+let
   src = craneLib.cleanCargoSource (craneLib.path ../../../.);
 
   commonArgs = {
@@ -16,10 +17,12 @@
     ];
   };
 in
-  craneLib.buildPackage (commonArgs
-    // {
-      inherit cargoArtifacts;
-      pname = "apollyon";
-      doCheck = false;
-      CARGO_PROFILE = "release";
-    })
+craneLib.buildPackage (
+  commonArgs
+  // {
+    inherit cargoArtifacts;
+    pname = "apollyon";
+    doCheck = false;
+    CARGO_PROFILE = "release";
+  }
+)

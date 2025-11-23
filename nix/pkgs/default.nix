@@ -7,11 +7,18 @@
   commonArgs,
   cargoArtifacts,
   ...
-}: let
+}:
+let
   inherit (pkgs) callPackage;
-in rec {
+in
+rec {
   apollyon = callPackage ./apollyon {
-    inherit craneLib pkgs commonArgs cargoArtifacts;
+    inherit
+      craneLib
+      pkgs
+      commonArgs
+      cargoArtifacts
+      ;
   };
   default = apollyon;
 }

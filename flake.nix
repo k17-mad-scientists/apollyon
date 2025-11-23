@@ -18,75 +18,90 @@
       url = "github:dysthesis/babel";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    treefmt-nix.url = "github:numtide/treefmt-nix";
   };
 
-  outputs = inputs @ {
-    flake-parts,
-    crane,
-    nixpkgs,
-    babel,
-    advisory-db,
-    ...
-  }:
-    flake-parts.lib.mkFlake {inherit inputs;} {
-      systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin"];
-      imports = [./nix/shell];
-      perSystem = {
-        self,
-        pkgs,
-        system,
-        ...
-      }: let
-        inherit (babel) mkLib;
-        lib = mkLib nixpkgs;
-        craneLib = crane.mkLib pkgs;
-        # Common arguments can be set here to avoid repeating them later
-        # NOTE: changes here will rebuild all dependency crates
-        src = craneLib.cleanCargoSource ./.;
-        commonArgs = {
-          inherit src;
-          strictDeps = true;
+  outputs =
+    inputs@{
+      flake-parts,
+      crane,
+      nixpkgs,
+      babel,
+      advisory-db,
+      ...
+    }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+        "x86_64-darwin"
+      ];
+      imports = [
+        ./nix/shell
+        ./nix/formatters
 
-          buildInputs = pkgs.lib.optionals pkgs.stdenv.isDarwin [
-            pkgs.libiconv
-          ];
-        };
+        inputs.treefmt-nix.flakeModule
+      ];
+      perSystem =
+        {
+          self,
+          pkgs,
+          system,
+          ...
+        }:
+        let
+          inherit (babel) mkLib;
+          lib = mkLib nixpkgs;
+          craneLib = crane.mkLib pkgs;
+          # Common arguments can be set here to avoid repeating them later
+          # NOTE: changes here will rebuild all dependency crates
+          src = craneLib.cleanCargoSource ./.;
+          commonArgs = {
+            inherit src;
+            strictDeps = true;
 
-        cargoArtifacts = craneLib.buildDepsOnly commonArgs;
-      in rec {
-        _module.args = {
-          inherit craneLib;
-          pkgs = import inputs.nixpkgs {
-            inherit system;
-            overlays = [
-              inputs.rust-overlay.overlays.default
+            buildInputs = pkgs.lib.optionals pkgs.stdenv.isDarwin [
+              pkgs.libiconv
             ];
           };
-        };
-        checks = import ./nix/checks {
-          inherit (packages) apollyon;
-          inherit (pkgs) lib;
-          inherit
-            craneLib
-            cargoArtifacts
-            commonArgs
-            src
-            advisory-db
-            ;
-        };
 
-        packages = import ./nix/pkgs {
-          inherit
-            craneLib
-            pkgs
-            self
-            lib
-            crane
-            inputs
-            commonArgs
-            cargoArtifacts
-            ;
+          cargoArtifacts = craneLib.buildDepsOnly commonArgs;
+        in
+        rec {
+          _module.args = {
+            inherit craneLib;
+            pkgs = import inputs.nixpkgs {
+              inherit system;
+              overlays = [
+                inputs.rust-overlay.overlays.default
+              ];
+            };
+          };
+          checks = import ./nix/checks {
+            inherit (packages) apollyon;
+            inherit (pkgs) lib;
+            inherit
+              craneLib
+              cargoArtifacts
+              commonArgs
+              src
+              advisory-db
+              ;
+          };
+
+          packages = import ./nix/pkgs {
+            inherit
+              craneLib
+              pkgs
+              self
+              lib
+              crane
+              inputs
+              commonArgs
+              cargoArtifacts
+              ;
+          };
         };
-      };
     };
 }
