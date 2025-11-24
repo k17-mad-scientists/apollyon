@@ -5,6 +5,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     crane.url = "github:ipetkov/crane";
+    aeneas.url = "github:AeneasVerif/aeneas";
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -46,6 +47,7 @@
       perSystem =
         {
           self,
+          inputs',
           pkgs,
           system,
           ...
@@ -95,9 +97,9 @@
               craneLib
               pkgs
               self
+              inputs'
               lib
               crane
-              inputs
               commonArgs
               cargoArtifacts
               ;

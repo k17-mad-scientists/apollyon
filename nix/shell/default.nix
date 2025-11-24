@@ -4,6 +4,7 @@
       pkgs,
       config,
       craneLib,
+      inputs',
       ...
     }:
     let
@@ -13,19 +14,26 @@
       devShells.default = craneLib.devShell {
         inherit (config) checks;
         packages = with pkgs; [
+          # Nix
           nixd
           statix
           deadnix
           nixfmt
           alejandra
 
+          # Rust
           cargo-audit
           cargo-expand
           cargo-nextest
           bacon
           rust-analyzer
 
+          # Prose
           valeConfigured
+
+          # Theorem proving
+          inputs'.aeneas.packages.aeneas
+          lean
         ];
       };
     };

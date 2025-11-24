@@ -1,9 +1,7 @@
 {
-  inputs,
+  inputs',
   craneLib,
   pkgs,
-  lib,
-  self,
   commonArgs,
   cargoArtifacts,
   ...
@@ -19,6 +17,9 @@ rec {
       commonArgs
       cargoArtifacts
       ;
+  };
+  apollyon-proof = callPackage ./apollyon-proof {
+    inherit (inputs'.aeneas.packages) aeneas;
   };
   default = apollyon;
 }
