@@ -32,4 +32,4 @@ This will allow direnv to hook into Nix and load the tooling defined in `nix/she
 
 ### Hooking direnv into VSCode
 
-This [VSCode plugin](https://github.com/direnv/direnv-vscode) can be used to integrate direnv with VSCode in order to make available 
+This [VSCode plugin](https://github.com/direnv/direnv-vscode) can be used to integrate direnv with VSCode in order to make available

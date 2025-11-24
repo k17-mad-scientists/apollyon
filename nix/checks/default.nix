@@ -29,10 +29,8 @@ let
     "doc"
     "fmt"
     "audit"
-    "deny"
+    # "deny" # TODO: enable this once licensing is decided
     "nextest"
   ];
-
-  checks = fold (curr: acc: acc // mkCheck curr) { inherit apollyon; } checkNames;
 in
-checks
+fold (curr: acc: acc // mkCheck curr) { inherit apollyon; } checkNames

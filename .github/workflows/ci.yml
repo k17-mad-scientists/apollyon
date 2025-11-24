@@ -19,7 +19,7 @@ jobs:
           - doc
           - fmt
           - audit
-          - deny
+          # - deny   # TODO: enable this once licensing is decided
           - nextest
     steps:
       - name: Checkout code
