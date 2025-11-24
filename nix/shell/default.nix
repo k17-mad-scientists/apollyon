@@ -21,6 +21,7 @@
         cargo-nextest
         bacon
         rust-analyzer
+        cargo-wizard
 
         valeConfigured
       ];
