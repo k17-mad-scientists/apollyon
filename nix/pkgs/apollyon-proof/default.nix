@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       fd \
         -e llbc \
         -t file
-    )"
+    )" # Find the llbc file
     aeneas -backend ${backend} "$LLBC_FILE"
   '';
 
