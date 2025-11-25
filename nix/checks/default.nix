@@ -7,7 +7,7 @@
   src,
   advisory-db,
   apollyon-proof ? null,
-  inputs' ? null,
+  lean4-nix ? null,
   pkgs ? null,
   ...
 }:
@@ -28,11 +28,8 @@ let
     inherit
       lib
       apollyon-proof
-      inputs'
-      ;
-    inherit (pkgs)
-      stdenvNoCC
-      lean
+      lean4-nix
+      pkgs
       ;
   };
 

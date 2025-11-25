@@ -6,6 +6,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     crane.url = "github:ipetkov/crane";
     aeneas.url = "github:AeneasVerif/aeneas";
+    lean4-nix.url = "github:lenianiva/lean4-nix";
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -77,6 +78,7 @@
               inherit system;
               overlays = [
                 inputs.rust-overlay.overlays.default
+                (inputs.lean4-nix.readToolchainFile ./proofs/lean-toolchain)
               ];
             };
           };
@@ -89,9 +91,9 @@
               commonArgs
               src
               advisory-db
-              inputs'
               pkgs
               ;
+            lean4-nix = inputs.lean4-nix;
           };
 
           packages = import ./nix/pkgs {
