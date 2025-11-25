@@ -81,7 +81,7 @@
             };
           };
           checks = import ./nix/checks {
-            inherit (packages) apollyon;
+            inherit (packages) apollyon apollyon-proof;
             inherit (pkgs) lib;
             inherit
               craneLib
@@ -89,6 +89,8 @@
               commonArgs
               src
               advisory-db
+              inputs'
+              pkgs
               ;
           };
 

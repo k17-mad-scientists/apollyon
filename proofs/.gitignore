@@ -1,0 +1,15 @@
+# Lake build artifacts
+/build/
+/.lake/
+
+# Lean compiled files
+*.olean
+*.ilean
+*.trace
+
+# Lake package management
+/lake-packages/
+lake-manifest.json
+
+# Generated files from apollyon-proof
+Apollyon.lean
