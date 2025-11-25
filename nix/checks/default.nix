@@ -9,6 +9,8 @@
   apollyon-proof ? null,
   lean4-nix ? null,
   pkgs ? null,
+  inputs' ? null,
+  aeneas ? null,
   ...
 }:
 let
@@ -30,6 +32,8 @@ let
       apollyon-proof
       lean4-nix
       pkgs
+      inputs'
+      aeneas
       ;
   };
 

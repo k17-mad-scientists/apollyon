@@ -92,8 +92,10 @@
               src
               advisory-db
               pkgs
+              inputs'
               ;
             lean4-nix = inputs.lean4-nix;
+            aeneas = inputs.aeneas;
           };
 
           packages = import ./nix/pkgs {
