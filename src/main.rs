@@ -1,3 +1,3 @@
 fn main() {
-    1 + 1;
+    println!("Hello, world!");
 }
