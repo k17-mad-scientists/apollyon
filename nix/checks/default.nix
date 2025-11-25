@@ -12,8 +12,7 @@
   inputs' ? null,
   aeneas ? null,
   ...
-}:
-let
+}: let
   inherit (lib) fold;
   defaultCheckArgs = {
     inherit
@@ -38,10 +37,9 @@ let
   };
 
   mkCheck = name:
-    if name == "lean" then
-      { "apollyon-${name}" = import (./. + "/${name}.nix") leanCheckArgs; }
-    else
-      { "apollyon-${name}" = import (./. + "/${name}.nix") defaultCheckArgs; };
+    if name == "proofs"
+    then {"apollyon-${name}" = import (./. + "/${name}.nix") leanCheckArgs;}
+    else {"apollyon-${name}" = import (./. + "/${name}.nix") defaultCheckArgs;};
 
   checkNames = [
     "clippy"
@@ -50,7 +48,7 @@ let
     "audit"
     # "deny" # TODO: enable this once licensing is decided
     "nextest"
-    "lean"
+    "proofs"
   ];
 in
-fold (curr: acc: acc // mkCheck curr) { inherit apollyon; } checkNames
+  fold (curr: acc: acc // mkCheck curr) {inherit apollyon;} checkNames

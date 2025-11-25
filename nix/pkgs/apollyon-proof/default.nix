@@ -25,8 +25,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         -t file
     )" # Find the llbc file
 
-    # Aeneas may report errors for unsupported patterns but still generate partial files
-    # We allow this and verify the output file exists
+    # Aeneas may report errors for unsupported patterns but still generate
+    # partial files. We allow this and verify the output file exists
     aeneas -backend ${backend} "$LLBC_FILE" || true
 
     # Verify that the translation was generated
