@@ -2,6 +2,8 @@
 
 - [Build simple fuzzer part1 ](https://carstein.github.io/fuzzing/2020/04/18/writing-simple-fuzzer-1.html)
 - [Fuzzing Like a Caveman](https://h0mbre.github.io/Fuzzing-Like-A-Caveman/)
+- [Rust Fuzzing Book](https://rust-fuzz.github.io/book/introduction.html)
+- [Fuzzing Book (Python)](https://www.fuzzingbook.org/)
 
 # Rust resources
 
@@ -15,6 +17,7 @@
 - [MacroKata](https://tfpk.github.io/macrokata/) - Exercises on Rust macros.
 - [The Little Book of Rust Macros](https://lukaswirth.dev/tlborm/) - Introduction to Rust macros.
 - [rustomax/rust-iterators](https://github.com/rustomax/rust-iterators) - Exercises on Rust iterators.
+- [Rust track on Exercism](https://exercism.org/tracks/rust) - open source platform for coding exercises, sign in with github
 
 ## Miscellaneous
 
