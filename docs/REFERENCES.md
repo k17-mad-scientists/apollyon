@@ -3,6 +3,27 @@
 - [Build simple fuzzer part1 ](https://carstein.github.io/fuzzing/2020/04/18/writing-simple-fuzzer-1.html)
 - [Fuzzing Like a Caveman](https://h0mbre.github.io/Fuzzing-Like-A-Caveman/)
 
+# Rust resources
+
+## Intro
+
+- [The Rust Programming Language](https://doc.rust-lang.org/book/) - Introduction to the language.
+- [Rustonomicon](https://doc.rust-lang.org/nomicon/) - Reference on unsafe Rust.
+- [The Rust Performance Book](https://nnethercote.github.io/perf-book/title-page.html) - Writing fast Rust code.
+- [Rustlings](https://rustlings.rust-lang.org/) - Exercises on Rust basics.
+- [Lifetime Kata](https://tfpk.github.io/lifetimekata/) - Exercises on lifetimes.
+- [MacroKata](https://tfpk.github.io/macrokata/) - Exercises on Rust macros.
+- [The Little Book of Rust Macros](https://lukaswirth.dev/tlborm/) - Introduction to Rust macros.
+- [rustomax/rust-iterators](https://github.com/rustomax/rust-iterators) - Exercises on Rust iterators.
+
+## Miscellaneous
+
+- [Rust Compiler Development Guide](https://rustc-dev-guide.rust-lang.org/) - Reference on the gory internals of the compiler.
+- [Rust Unsafe Guidelines Reference](https://rust-lang.github.io/unsafe-code-guidelines/) - Best practices on writing unsafe code.
+- [Asynchronous Programming in Rust](https://rust-lang.github.io/async-book/) - Introduction to asynchronous Rust.
+- [Criterion.rs documentation](https://bheisler.github.io/criterion.rs/book/getting_started.html) - Guide on benchmarking with Criterion
+- [High Assurance Rust: Developing Secure and Robust Software](https://highassurance.rs/) 
+
 # To categorise later
 
 - [Nyx: Greybox Hypervisor Fuzzing using Fast Snapshots and Affine Types](https://www.usenix.org/conference/usenixsecurity21/presentation/schumilo)
